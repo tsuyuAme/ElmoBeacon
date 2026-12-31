@@ -30,6 +30,10 @@ export function GetPoolInfo(arg1, arg2) {
   return window['go']['handler']['App']['GetPoolInfo'](arg1, arg2);
 }
 
+export function GetProxySettings() {
+  return window['go']['handler']['App']['GetProxySettings']();
+}
+
 export function GetSetting(arg1) {
   return window['go']['handler']['App']['GetSetting'](arg1);
 }
@@ -52,6 +56,10 @@ export function ImportRecords(arg1, arg2, arg3) {
 
 export function SelectFilePath() {
   return window['go']['handler']['App']['SelectFilePath']();
+}
+
+export function SetProxySettings(arg1, arg2) {
+  return window['go']['handler']['App']['SetProxySettings'](arg1, arg2);
 }
 
 export function SetSetting(arg1, arg2) {

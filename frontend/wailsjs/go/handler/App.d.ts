@@ -19,6 +19,8 @@ export function GetLatestRelease():Promise<request.ReleaseInfo>;
 
 export function GetPoolInfo(arg1:number,arg2:number):Promise<handler.PoolInfo>;
 
+export function GetProxySettings():Promise<handler.ProxySettings>;
+
 export function GetSetting(arg1:string):Promise<string>;
 
 export function GetUserList():Promise<Array<model.User>>;
@@ -30,6 +32,8 @@ export function GetVersion():Promise<string>;
 export function ImportRecords(arg1:number,arg2:string,arg3:service.ImportFile):Promise<service.ImportResult>;
 
 export function SelectFilePath():Promise<string>;
+
+export function SetProxySettings(arg1:string,arg2:string):Promise<void>;
 
 export function SetSetting(arg1:string,arg2:string):Promise<void>;
 

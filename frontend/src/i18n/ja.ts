@@ -162,4 +162,23 @@ export default {
     language: {
         change: "言語変更"
     },
+    proxy: {
+        change: "ネットワークプロキシ設定",
+        title: "プロキシ設定",
+        modeSystem: "システムプロキシに従う",
+        modeSystemHint: "Windows のシステムプロキシ設定を使用（デフォルト）",
+        modeDirect: "直接接続",
+        modeDirectHint: "プロキシを経由せずサーバーへ直接接続",
+        modeCustom: "カスタムプロキシ",
+        modeCustomHint: "指定したプロキシアドレスを使用、http/https/socks5 対応",
+        customUrl: "プロキシアドレス",
+        urlPlaceholder: "例：http://127.0.0.1:10808 または socks5://127.0.0.1:7890",
+        save: "保存",
+        cancel: "キャンセル",
+        saved: "プロキシ設定を保存しました",
+        saveFailed: "プロキシ設定の保存に失敗しました",
+        loadFailed: "プロキシ設定の読み込みに失敗しました",
+        urlRequired: "カスタムプロキシアドレスを入力してください",
+        invalidUrl: "プロキシアドレスの形式が正しくありません。http://、https://、socks5:// で始まるアドレスに対応しています"
+    },
 }

@@ -19,6 +19,8 @@ func NewApp() *App {
 // so we can call the runtime methods
 func (a *App) Startup(ctx context.Context) {
 	a.ctx = ctx
+	// 恢复上次保存的代理设置（缺失或非法时保持默认的跟随系统代理）
+	LoadProxySettings()
 }
 
 // Shutdown is called when the app quits; it cancels any running

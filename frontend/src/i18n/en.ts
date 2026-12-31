@@ -175,5 +175,24 @@ export default {
     },
     language: {
         change: "Change Language"
+    },
+    proxy: {
+        change: "Network Proxy Settings",
+        title: "Proxy Settings",
+        modeSystem: "Follow System Proxy",
+        modeSystemHint: "Use Windows system proxy settings (default)",
+        modeDirect: "Direct Connection",
+        modeDirectHint: "Connect to the server directly without any proxy",
+        modeCustom: "Custom Proxy",
+        modeCustomHint: "Use a specified proxy address, supports http/https/socks5",
+        customUrl: "Proxy Address",
+        urlPlaceholder: "e.g. http://127.0.0.1:10808 or socks5://127.0.0.1:7890",
+        save: "Save",
+        cancel: "Cancel",
+        saved: "Proxy settings saved",
+        saveFailed: "Failed to save proxy settings",
+        loadFailed: "Failed to load proxy settings",
+        urlRequired: "Please enter a custom proxy address",
+        invalidUrl: "Invalid proxy address. Addresses starting with http://, https:// or socks5:// are supported"
     }
 }

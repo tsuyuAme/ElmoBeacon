@@ -175,5 +175,24 @@ export default {
     },
     language: {
         change: "更改語言"
+    },
+    proxy: {
+        change: "網路代理設定",
+        title: "代理設定",
+        modeSystem: "跟隨系統代理",
+        modeSystemHint: "使用 Windows 系統代理設定（預設）",
+        modeDirect: "直接連線",
+        modeDirectHint: "不走任何代理，直接連線伺服器",
+        modeCustom: "自訂代理",
+        modeCustomHint: "使用指定的代理位址，支援 http/https/socks5",
+        customUrl: "代理位址",
+        urlPlaceholder: "例如 http://127.0.0.1:10808 或 socks5://127.0.0.1:7890",
+        save: "儲存",
+        cancel: "取消",
+        saved: "代理設定已儲存",
+        saveFailed: "代理設定儲存失敗",
+        loadFailed: "讀取代理設定失敗",
+        urlRequired: "請填寫自訂代理位址",
+        invalidUrl: "代理位址格式不正確，支援 http://、https://、socks5:// 開頭的位址"
     }
 }

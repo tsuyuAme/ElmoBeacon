@@ -144,8 +144,8 @@ func SyncWithCapture(ctx context.Context, uid uint64) (*SyncResult, error) {
 		return nil, errors.New("capture.cert.install")
 	}
 
-	// 在修改系统代理之前读取原有代理，用于级联转发
-	upstream, err := request.GetSystemProxy()
+	// 在修改系统代理之前读取应级联的上游代理（跟随用户代理设置），用于级联转发
+	upstream, err := request.UpstreamProxy()
 	if err != nil {
 		log.Warn().Err(err).Msg("failed to read system proxy, capture will dial directly")
 		upstream = nil

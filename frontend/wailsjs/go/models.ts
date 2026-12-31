@@ -1,5 +1,19 @@
 export namespace handler {
 	
+	export class ProxySettings {
+	    mode: string;
+	    url: string;
+	
+	    static createFrom(source: any = {}) {
+	        return new ProxySettings(source);
+	    }
+	
+	    constructor(source: any = {}) {
+	        if ('string' === typeof source) source = JSON.parse(source);
+	        this.mode = source["mode"];
+	        this.url = source["url"];
+	    }
+	}
 	export class DisplayRecord {
 	    Name: string;
 	    Icon: string;
