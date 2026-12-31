@@ -1,0 +1,60 @@
+name: build
+
+# 手动触发：在 fork 的 Actions 页面选择分支点击 "Run workflow" 即可
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build ElmoBeacon
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      # 非正式发版构建：版本号标记为 分支名-短SHA，便于区分
+      - name: Write Version
+        shell: pwsh
+        run: |
+          $shortSha = "${{ github.sha }}".Substring(0, 7)
+          $version = "${{ github.ref_name }}-$shortSha"
+          (Get-Content "handler/version.go") -replace 'const Version = ""', ('const Version = "' + $version + '"') | Set-Content "handler/version.go"
+          (Get-Content "wails.json") -replace '"productVersion": ""', ('"productVersion": "' + $version + '"') | Set-Content "wails.json"
+          Write-Host "Building version $version"
+
+      - name: Setup GoLang
+        uses: actions/setup-go@v6
+        with:
+          check-latest: true
+          go-version: 1.23
+
+      - name: Setup NodeJS
+        uses: actions/setup-node@v5
+        with:
+          node-version: '20.x'
+
+      - name: Install Wails
+        run: go install github.com/wailsapp/wails/v2/cmd/wails@v2.10.1
+
+      - name: Build App
+        working-directory: .
+        run: wails build -webview2 embed -skipbindings -o ElmoBeacon.exe
+
+      - name: Create folder and copy files
+        run: |
+          mkdir ElmoBeacon
+          xcopy .\build\bin\ElmoBeacon.exe .\ElmoBeacon\ /y
+
+      - name: Zip the folder
+        run: powershell Compress-Archive -Path ElmoBeacon -DestinationPath ElmoBeacon.zip
+
+      # 产物挂在本次构建结果页的 Artifacts 区域，保留 30 天
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ElmoBeacon-${{ github.ref_name }}
+          path: ElmoBeacon.zip
+          retention-days: 30
