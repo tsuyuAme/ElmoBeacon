@@ -5,6 +5,7 @@ import ButtonWindowMinimise from "./ButtonWindowMinimise.vue";
 import ButtonWindowMaxmise from "./ButtonWindowMaxmise.vue";
 import ButtonWindowClose from "./ButtonWindowClose.vue";
 import SelectorLanguage from "./SelectorLanguage.vue";
+import SelectorProxy from "./SelectorProxy.vue";
 import SelectorUser from "./SelectorUser.vue";
 import ButtonColorPalette from "./ButtonColorPalette.vue"; // 新增导入
 import ButtonSyncRecords from "./ButtonSyncRecords.vue";
@@ -41,6 +42,7 @@ const handleWindowMaximise = async () => {
       <ButtonSyncRecords />
       <ButtonImportRecords />
       <ButtonColorPalette />
+      <SelectorProxy />
       <SelectorLanguage />
 
       <!-- 一条细微的分割线 -->

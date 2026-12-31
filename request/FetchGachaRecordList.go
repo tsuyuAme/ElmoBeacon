@@ -73,9 +73,23 @@ func FetchGachaRecordList(gachaUrl, accessToken, next string, poolType int64) (d
 		return GachaRecordListData{}, err
 	}
 
-	resp, err := client.Do(req)
-	if err != nil {
-		return GachaRecordListData{}, err
+	// 瞬时网络错误（超时/连接重置等）自动重试一次，缓解代理链路抖动导致的同步中断
+	var resp *http.Response
+	for attempt := 1; ; attempt++ {
+		resp, err = client.Do(req)
+		if err == nil {
+			break
+		}
+		if attempt >= 2 {
+			return GachaRecordListData{}, err
+		}
+		// 复用请求体需要重新构造 body reader
+		req, err = http.NewRequest("POST", gachaUrl, strings.NewReader(values.Encode()))
+		if err != nil {
+			return GachaRecordListData{}, err
+		}
+		req.Header.Add("Content-Type", "application/x-www-form-urlencoded")
+		req.Header.Set("Authorization", accessToken)
 	}
 	defer resp.Body.Close()
 

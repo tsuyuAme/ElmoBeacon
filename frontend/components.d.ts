@@ -30,6 +30,7 @@ declare module 'vue' {
     IMdiFileImport: typeof import('~icons/mdi/file-import')['default']
     IMdiGithub: typeof import('~icons/mdi/github')['default']
     IMdiHelp: typeof import('~icons/mdi/help')['default']
+    IMdiLanConnect: typeof import('~icons/mdi/lan-connect')['default']
     IMdiPalette: typeof import('~icons/mdi/palette')['default']
     IMdiPerson: typeof import('~icons/mdi/person')['default']
     IMdiTranslate: typeof import('~icons/mdi/translate')['default']
@@ -38,6 +39,7 @@ declare module 'vue' {
     PoolRecord: typeof import('./src/components/PoolRecord.vue')['default']
     PoolStatistic: typeof import('./src/components/PoolStatistic.vue')['default']
     SelectorLanguage: typeof import('./src/components/SelectorLanguage.vue')['default']
+    SelectorProxy: typeof import('./src/components/SelectorProxy.vue')['default']
     SelectorUser: typeof import('./src/components/SelectorUser.vue')['default']
   }
 }

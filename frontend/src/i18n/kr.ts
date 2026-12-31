@@ -161,5 +161,24 @@ export default {
     },
     language: {
         change: "언어 변경"
+    },
+    proxy: {
+        change: "네트워크 프록시 설정",
+        title: "프록시 설정",
+        modeSystem: "시스템 프록시 따르기",
+        modeSystemHint: "Windows 시스템 프록시 설정 사용 (기본값)",
+        modeDirect: "직접 연결",
+        modeDirectHint: "프록시 없이 서버에 직접 연결",
+        modeCustom: "사용자 지정 프록시",
+        modeCustomHint: "지정한 프록시 주소 사용, http/https/socks5 지원",
+        customUrl: "프록시 주소",
+        urlPlaceholder: "예: http://127.0.0.1:10808 또는 socks5://127.0.0.1:7890",
+        save: "저장",
+        cancel: "취소",
+        saved: "프록시 설정이 저장되었습니다",
+        saveFailed: "프록시 설정 저장에 실패했습니다",
+        loadFailed: "프록시 설정을 불러오지 못했습니다",
+        urlRequired: "사용자 지정 프록시 주소를 입력하세요",
+        invalidUrl: "프록시 주소 형식이 올바르지 않습니다. http://, https://, socks5://로 시작하는 주소를 지원합니다"
     }
 }
