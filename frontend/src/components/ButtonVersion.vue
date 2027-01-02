@@ -27,13 +27,36 @@ const formatBytes = (bytes: number): string => {
   return (bytes / Math.pow(1024, i)).toFixed(1) + ' ' + units[i]
 }
 
-const checkUpdate = () => {
+// 从版本字符串中解析出语义化版本 (major, minor, patch)，无法解析时返回 null
+// 兼容 "v0.12.0"、"0.12.0"、"v0.12.0-5-g324a80c"、"main-324a80c" 等格式
+const parseSemver = (v: string): [number, number, number] | null => {
+  const m = v.match(/^v?(\d+)\.(\d+)\.(\d+)/)
+  if (!m) return null
+  return [Number(m[1]), Number(m[2]), Number(m[3])]
+}
+
+// 判断远端版本是否比本地新；任一方无法解析为语义化版本时返回 false
+// （fork 自编译版本号如 "main-324a80c" 无法比较，不视为有更新）
+const isNewerRelease = (remote: string, local: string): boolean => {
+  const r = parseSemver(remote)
+  const l = parseSemver(local)
+  if (!r || !l) return false
+  for (let i = 0; i < 3; i++) {
+    if (r[i] !== l[i]) return r[i]! > l[i]!
+  }
+  return false
+}
+
+const checkUpdate = (auto = false) => {
   if (checking.value) return
   checking.value = true
 
   GetLatestRelease().then(release => {
     checking.value = false
-    if (release.tag_name != version.value) {
+    // 自动检测：仅当远端版本确实更新时才弹窗；
+    // 手动检测：保留原有"版本号不同即提示"的行为
+    const shouldNotify = auto ? isNewerRelease(release.tag_name, version.value) : release.tag_name != version.value
+    if (shouldNotify) {
       const changelog = release.body
         ? `<div class="update-dialog">
               <p class="update-title">${t('version.update.notify')} ${release.tag_name}</p>
@@ -71,7 +94,10 @@ const checkUpdate = () => {
         }
       })
     } else {
-      NotifySuccess(version.value, t('version.update.latest'))
+      // 自动检测且无更新时保持安静，不打扰用户
+      if (!auto) {
+        NotifySuccess(version.value, t('version.update.latest'))
+      }
     }
   }).catch(err => {
     checking.value = false
@@ -115,7 +141,7 @@ onMounted(async () => {
     }
   })
   if (version.value != "dev") {
-    checkUpdate()
+    checkUpdate(true)
   }
 })
 
