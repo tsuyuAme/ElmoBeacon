@@ -252,7 +252,7 @@ onUnmounted(() => {
   <el-tooltip :content="t('version.checkUpdate')" placement="bottom" effect="dark">
     <span
       class="inline-flex items-center justify-center px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-xs font-mono cursor-pointer hover:bg-emerald-500/30 transition-colors"
-      style="--wails-draggable:no-drag" @click="checkUpdate">
+      style="--wails-draggable:no-drag" @click="checkUpdate(false)">
       {{ version }}
 
       <el-icon v-if="checking" class="is-loading ml-1" style="font-size: 14px;">
